@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI人材育成プログラム 2026-2030 ｜ 12ヶ月で年収を最大化する全方位ロードマップ</title>
+<style>
+  /* ============== Reset / Base ============== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    background: #07070d;
+    color: #e8eaf2;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ============== Background Aurora ============== */
+  .aurora {
+    position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
+    background: radial-gradient(ellipse at top, #0d1027 0%, #07070d 55%, #050507 100%);
+  }
+  .aurora::before, .aurora::after {
+    content: ""; position: absolute; width: 60vw; height: 60vw; border-radius: 50%;
+    filter: blur(120px); opacity: 0.55; mix-blend-mode: screen;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+  .aurora::before { background: radial-gradient(circle, #5b8bff 0%, transparent 60%); top: -10%; left: -10%; }
+  .aurora::after  { background: radial-gradient(circle, #c64bff 0%, transparent 60%); bottom: -20%; right: -10%; animation-delay: -8s; }
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(4vw, 3vw) scale(1.1); }
+    100% { transform: translate(-3vw, -2vw) scale(0.95); }
+  }
+  .grid-overlay {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.07;
+    background-image:
+      linear-gradient(to right, #fff 1px, transparent 1px),
+      linear-gradient(to bottom, #fff 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* ============== Layout ============== */
+  .container { width: min(1200px, 92%); margin-inline: auto; }
+  section { padding: 120px 0; position: relative; }
+  section + section { border-top: 1px solid rgba(255,255,255,0.04); }
+
+  /* ============== Typography ============== */
+  h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+  h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); }
+  h2 { font-size: clamp(1.8rem, 3.8vw, 2.8rem); margin-bottom: 1rem; }
+  h3 { font-size: 1.35rem; margin-bottom: 0.6rem; }
+  h4 { font-size: 1.05rem; }
+  p { color: #b6bccd; }
+  .lead { font-size: 1.15rem; color: #c8cce0; max-width: 780px; }
+  .gradient-text {
+    background: linear-gradient(120deg, #6cb3ff 0%, #b07bff 45%, #ff6fb1 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .eyebrow {
+    display: inline-block; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: #93b5ff; padding: 6px 14px; border: 1px solid rgba(108,179,255,0.35);
+    border-radius: 999px; margin-bottom: 22px; background: rgba(108,179,255,0.06);
+  }
+
+  /* ============== Header / Nav ============== */
+  header.nav {
+    position: sticky; top: 0; z-index: 100; backdrop-filter: blur(18px) saturate(160%);
+    background: rgba(7,7,13,0.55); border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .logo { font-weight: 800; letter-spacing: -0.03em; font-size: 1.05rem; }
+  .logo span { color: #ff6fb1; }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: 0.92rem; }
+  nav a { color: #aab1c4; transition: color 0.2s; }
+  nav a:hover { color: #fff; }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  /* ============== Hero ============== */
+  .hero { padding: 140px 0 120px; position: relative; }
+  .hero h1 { margin-bottom: 24px; }
+  .hero p.lead { margin-bottom: 40px; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px;
+    margin-top: 64px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat .num {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #ffd76b 0%, #ff6fb1 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .stat .label { font-size: 0.85rem; color: #8b91a8; letter-spacing: 0.06em; margin-top: 4px; }
+
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px;
+    background: linear-gradient(135deg, #6cb3ff 0%, #b07bff 50%, #ff6fb1 100%);
+    color: #07070d; font-weight: 700; border-radius: 999px; font-size: 0.95rem;
+    box-shadow: 0 12px 40px rgba(176,123,255,0.35); transition: transform 0.2s;
+  }
+  .cta:hover { transform: translateY(-2px); }
+  .cta-ghost {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px;
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; color: #d6d9e5;
+    font-size: 0.95rem; font-weight: 500; transition: all 0.2s;
+  }
+  .cta-ghost:hover { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.35); }
+  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* ============== Cards / Components ============== */
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 32px;
+    backdrop-filter: blur(8px); transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(176,123,255,0.4); box-shadow: 0 20px 60px rgba(108,179,255,0.12); }
+  .card .badge {
+    display: inline-block; font-size: 0.72rem; letter-spacing: 0.15em; padding: 4px 10px;
+    border-radius: 999px; font-weight: 600; margin-bottom: 14px;
+  }
+  .b-blue { background: rgba(108,179,255,0.16); color: #6cb3ff; }
+  .b-purple { background: rgba(176,123,255,0.16); color: #b07bff; }
+  .b-pink { background: rgba(255,111,177,0.16); color: #ff6fb1; }
+  .b-gold { background: rgba(255,215,107,0.16); color: #ffd76b; }
+  .b-green { background: rgba(118,232,180,0.16); color: #76e8b4; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+  /* ============== Tables ============== */
+  .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  th { background: rgba(255,255,255,0.04); font-weight: 600; color: #d6d9e5; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: #ffd76b; }
+
+  /* ============== Track Cards ============== */
+  .track-card { padding: 36px; border-radius: 24px; position: relative; overflow: hidden; }
+  .track-card.eng { background: linear-gradient(160deg, rgba(108,179,255,0.12) 0%, rgba(108,179,255,0.02) 100%); border: 1px solid rgba(108,179,255,0.25); }
+  .track-card.biz { background: linear-gradient(160deg, rgba(255,215,107,0.10) 0%, rgba(255,215,107,0.02) 100%); border: 1px solid rgba(255,215,107,0.25); }
+  .track-card.lead { background: linear-gradient(160deg, rgba(255,111,177,0.12) 0%, rgba(255,111,177,0.02) 100%); border: 1px solid rgba(255,111,177,0.25); }
+  .track-card .icon { font-size: 2rem; margin-bottom: 18px; }
+  .track-card ul { list-style: none; margin-top: 18px; }
+  .track-card li { padding: 8px 0; padding-left: 22px; position: relative; font-size: 0.95rem; color: #c8cce0; }
+  .track-card li::before { content: "→"; position: absolute; left: 0; color: #ff6fb1; font-weight: 700; }
+  .track-card .price { font-size: 1.6rem; font-weight: 800; margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+  /* ============== Timeline / Curriculum ============== */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; left: 24px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, #6cb3ff 0%, #b07bff 50%, #ff6fb1 100%); opacity: 0.5;
+  }
+  .quarter {
+    margin-bottom: 56px; padding-left: 72px; position: relative;
+  }
+  .quarter::before {
+    content: attr(data-q); position: absolute; left: 0; top: 0; width: 50px; height: 50px;
+    border-radius: 50%; background: linear-gradient(135deg, #6cb3ff 0%, #ff6fb1 100%);
+    display: flex; align-items: center; justify-content: center; font-weight: 800;
+    color: #07070d; font-size: 0.9rem; box-shadow: 0 8px 24px rgba(176,123,255,0.4);
+  }
+  .quarter h3 { margin-bottom: 6px; }
+  .quarter .qmeta { color: #93b5ff; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px; }
+  .month-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 20px; }
+  .month {
+    padding: 22px; border-radius: 14px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06); transition: all 0.3s;
+  }
+  .month:hover { border-color: rgba(176,123,255,0.3); background: rgba(255,255,255,0.05); }
+  .month .mtag { font-size: 0.75rem; color: #ff6fb1; letter-spacing: 0.15em; font-weight: 700; margin-bottom: 8px; }
+  .month h4 { margin-bottom: 12px; }
+  .month ul { list-style: none; }
+  .month li { font-size: 0.88rem; color: #aab1c4; padding: 4px 0; padding-left: 16px; position: relative; }
+  .month li::before { content: "•"; position: absolute; left: 0; color: #6cb3ff; }
+  .month .deliv { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.1); font-size: 0.82rem; color: #76e8b4; }
+
+  /* ============== Skill Bars ============== */
+  .skill-rank { display: flex; flex-direction: column; gap: 16px; }
+  .skill-row {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 24px; transition: all 0.3s;
+  }
+  .skill-row:hover { border-color: rgba(255,215,107,0.35); }
+  .skill-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+  .skill-head h3 { margin-bottom: 0; }
+  .skill-rank-num {
+    font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: linear-gradient(135deg, #ffd76b 0%, #ff6fb1 100%); color: #07070d; letter-spacing: 0.05em;
+  }
+  .income { font-size: 1.2rem; font-weight: 800;
+    background: linear-gradient(135deg, #ffd76b 0%, #ff6fb1 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .skill-tags span { font-size: 0.8rem; padding: 4px 10px; border-radius: 8px; background: rgba(108,179,255,0.1); color: #a8c8ff; border: 1px solid rgba(108,179,255,0.18); }
+  .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); margin-top: 16px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #6cb3ff 0%, #b07bff 50%, #ff6fb1 100%);
+    transform-origin: left; animation: grow 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* ============== Industry Matrix ============== */
+  .industry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .industry {
+    padding: 24px; border-radius: 16px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08); transition: all 0.3s;
+  }
+  .industry:hover { transform: translateY(-3px); border-color: rgba(118,232,180,0.3); }
+  .industry .iname { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;
+    background: linear-gradient(135deg, #76e8b4 0%, #6cb3ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* ============== Anti-pattern (避けるべき罠) ============== */
+  .anti { background: linear-gradient(160deg, rgba(255,80,80,0.06) 0%, rgba(255,80,80,0.01) 100%);
+    border: 1px solid rgba(255,80,80,0.18); border-radius: 16px; padding: 22px; }
+  .anti h4 { color: #ff8b8b; margin-bottom: 8px; }
+  .anti h4::before { content: "✗ "; color: #ff5050; }
+
+  /* ============== Checklist ============== */
+  .checklist { display: grid; gap: 12px; margin-top: 30px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 14px; padding: 18px 22px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; cursor: pointer; transition: all 0.2s;
+  }
+  .check-item:hover { background: rgba(255,255,255,0.05); border-color: rgba(108,179,255,0.3); }
+  .check-item input[type="checkbox"] {
+    appearance: none; -webkit-appearance: none; width: 22px; height: 22px;
+    border: 2px solid rgba(255,255,255,0.25); border-radius: 6px; flex-shrink: 0;
+    margin-top: 2px; cursor: pointer; transition: all 0.2s; position: relative;
+  }
+  .check-item input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #6cb3ff 0%, #ff6fb1 100%); border-color: transparent;
+  }
+  .check-item input[type="checkbox"]:checked::after {
+    content: "✓"; position: absolute; inset: 0; display: flex; align-items: center;
+    justify-content: center; color: #07070d; font-weight: 900; font-size: 14px;
+  }
+  .check-item input[type="checkbox"]:checked + .ctext { text-decoration: line-through; opacity: 0.5; }
+  .ctext { transition: all 0.2s; }
+  .ctext strong { color: #ffd76b; }
+
+  /* ============== Final Positions ============== */
+  .position-card {
+    padding: 28px; border-radius: 20px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, rgba(176,123,255,0.10) 0%, rgba(108,179,255,0.04) 100%);
+    border: 1px solid rgba(176,123,255,0.25);
+  }
+  .position-card .role { font-size: 0.78rem; letter-spacing: 0.18em; color: #b07bff; text-transform: uppercase; margin-bottom: 8px; }
+  .position-card .title-jp { font-size: 1.3rem; font-weight: 700; margin-bottom: 14px; }
+  .position-card .salary {
+    font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffd76b 0%, #ff6fb1 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .position-card .syear { font-size: 0.82rem; color: #93b5ff; margin-top: 4px; }
+
+  /* ============== Reveal Animation ============== */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ============== Footer ============== */
+  footer {
+    padding: 60px 0 40px; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 40px;
+    color: #6f768c; font-size: 0.88rem; text-align: center;
+  }
+  footer .src { margin-top: 8px; color: #4a5060; }
+
+  /* ============== Section header helper ============== */
+  .section-head { max-width: 880px; margin-bottom: 56px; }
+  .section-head p { font-size: 1.05rem; color: #aab1c4; }
+</style>
+</head>
+<body>
+
+<div class="aurora"></div>
+<div class="grid-overlay"></div>
+
+<!-- =================== NAV =================== -->
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="logo">AI Talent <span>2026–2030</span></div>
+    <nav>
+      <ul>
+        <li><a href="#market">Market</a></li>
+        <li><a href="#tracks">Tracks</a></li>
+        <li><a href="#curriculum">12-Month</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#action">Action</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- =================== HERO =================== -->
+<section class="hero container">
+  <div class="reveal">
+    <span class="eyebrow">12-Month Income Maximization Roadmap</span>
+    <h1>「AIを知っている人」から、<br /><span class="gradient-text">AIで利益を作れる人</span>へ。</h1>
+    <p class="lead">
+      日本のAI人材市場は、2026年から2030年にかけて二極化が決定的になります。本プログラムは
+      <strong style="color:#fff;">非エンジニア・エンジニア・マネジメント層の3トラックを並列に走らせる全方位ロードマップ</strong>
+      で、12ヶ月後にあなたの市場価値を「実装×運用×事業×ガバナンス」の4軸で立体化させます。
+    </p>
+    <div class="cta-row" style="margin-top:36px;">
+      <a class="cta" href="#curriculum">12ヶ月カリキュラムへ →</a>
+      <a class="cta-ghost" href="#tracks">3つのキャリアトラックを見る</a>
+    </div>
+  </div>
+
+  <div class="hero-stats reveal">
+    <div class="stat"><div class="num">~5,000万円</div><div class="label">2030年到達上限（Head of AI）</div></div>
+    <div class="stat"><div class="num">×5.0</div><div class="label">最大年収係数（レベル5以上）</div></div>
+    <div class="stat"><div class="num">12ヶ月</div><div class="label">標準プログラム期間</div></div>
+    <div class="stat"><div class="num">6軸</div><div class="label">収入直結スキル領域</div></div>
+  </div>
+</section>
+
+<!-- =================== MARKET =================== -->
+<section id="market">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">01 — Market Reality</span>
+      <h2>市場価値は<span class="gradient-text">「AIスキル係数」</span>で決まる。</h2>
+      <p>レポートの算出式は単純です。<code style="color:#ffd76b;background:rgba(255,215,107,0.08);padding:3px 8px;border-radius:6px;">基礎職種年収 × AIスキル係数 × 実装係数 × 運用係数 × 事業成果係数 × 希少性係数</code>。レベル3以上で「転職市場で評価される領域」、レベル4以上で「シニア単価」、レベル5以上で「事業責任者クラス」に到達します。</p>
+    </div>
+
+    <div class="grid-2 reveal" style="margin-bottom: 40px;">
+      <div class="card">
+        <span class="badge b-blue">2026年・現実的中心レンジ</span>
+        <h3>実務AI人材：750万〜1,700万円</h3>
+        <p>シニアAI人材：1,200万〜2,500万円<br />AI事業化・変革人材：2,000万〜4,000万円級</p>
+      </div>
+      <div class="card">
+        <span class="badge b-pink">2030年・到達可能ライン</span>
+        <h3>MLOps / LLMOps：1,500万〜3,500万円</h3>
+        <p>AI事業責任者：1,800万〜4,000万円<br />Head of AI：2,500万〜5,000万円以上</p>
+      </div>
+    </div>
+
+    <div class="reveal table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>レベル</th>
+            <th>AIスキルの状態</th>
+            <th class="num">年収係数</th>
+            <th>市場ポジション</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>L0</td><td>AIをほぼ使わない</td><td class="num">×1.00</td><td>変化なし</td></tr>
+          <tr><td>L1</td><td>ChatGPT・Copilot等を業務利用できる</td><td class="num">×1.05〜1.15</td><td>効率化に有効</td></tr>
+          <tr><td>L2</td><td>AIで個人・チーム成果を改善できる</td><td class="num">×1.15〜1.35</td><td>業務改善で評価</td></tr>
+          <tr><td>L3</td><td>LLM/RAG/AIアプリを実装できる</td><td class="num">×1.35〜2.00</td><td>転職市場で高評価</td></tr>
+          <tr><td>L4</td><td>本番運用・MLOps/LLMOpsができる</td><td class="num">×2.00〜3.00</td><td>シニア人材として高単価</td></tr>
+          <tr><td>L5</td><td>AIで事業成果に責任を持てる</td><td class="num">×3.00〜5.00</td><td>AI責任者クラス</td></tr>
+          <tr><td>L6</td><td>基盤モデル・分散学習ができる</td><td class="num">×5.00以上</td><td>世界的に希少</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- =================== TRACKS =================== -->
+<section id="tracks">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">02 — Three Parallel Tracks</span>
+      <h2>3つのキャリアトラックを<span class="gradient-text">同時に</span>走る。</h2>
+      <p>本プログラムの最大の特徴は「全方位」であることです。エンジニア・ビジネス・リーダーシップの3トラックを並列で進め、12ヶ月の途中で軸足を定めます。途中での乗り換えコストはほぼゼロに設計されています。</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="track-card eng">
+        <div class="icon">⚙️</div>
+        <span class="badge b-blue">Track A — Engineering</span>
+        <h3>実装・運用で収益化する</h3>
+        <p>LLMアプリを本番運用できる人材。希少性 × 即戦力で年収レンジ最大化。</p>
+        <ul>
+          <li>RAG / Agent / Vector DB</li>
+          <li>FastAPI / 認証 / 社内データ連携</li>
+          <li>AWS / GCP / K8s / CI/CD</li>
+          <li>LLMOps：評価・監視・GPUコスト最適化</li>
+          <li>セキュリティ：プロンプトインジェクション対策</li>
+        </ul>
+        <div class="price">1,500万〜3,500万円</div>
+        <div style="font-size:0.85rem;color:#93b5ff;">2030年・MLOps/LLMOps レンジ</div>
+      </div>
+
+      <div class="track-card biz">
+        <div class="icon">📊</div>
+        <span class="badge b-gold">Track B — Business / Industry</span>
+        <h3>業界知識×AIで利益を作る</h3>
+        <p>金融・製造・医療・法務・営業・CSの業界知識を持つ人がAI実装力を獲得すると、上限が一気に外れます。</p>
+        <ul>
+          <li>業界特化PoC → 本番導入</li>
+          <li>ROI試算 / 経営説明資料</li>
+          <li>現場定着・運用設計</li>
+          <li>不正検知・予知保全・契約レビュー等</li>
+          <li>AIプロダクトマネジメント</li>
+        </ul>
+        <div class="price">1,200万〜3,500万円</div>
+        <div style="font-size:0.85rem;color:#ffd76b;">AI Consultant / Solution Architect レンジ</div>
+      </div>
+
+      <div class="track-card lead">
+        <div class="icon">🎯</div>
+        <span class="badge b-pink">Track C — Leadership</span>
+        <h3>AIで事業に責任を持つ</h3>
+        <p>AI戦略・ガバナンス・組織設計を担う最上位レイヤー。実装力＋経営説明力の両輪が必須。</p>
+        <ul>
+          <li>AI事業戦略・投資判断</li>
+          <li>AIガバナンス・規制対応</li>
+          <li>チーム組成・採用設計</li>
+          <li>経営層への説明・KPI設計</li>
+          <li>セキュリティ／監査体制</li>
+        </ul>
+        <div class="price">2,500万〜5,000万円+</div>
+        <div style="font-size:0.85rem;color:#ff6fb1;">Head of AI / AI事業責任者レンジ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CURRICULUM =================== -->
+<section id="curriculum">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">03 — 12-Month Curriculum</span>
+      <h2>12ヶ月で<span class="gradient-text">L1 → L4+</span>に到達する。</h2>
+      <p>4つのクォーターで段階的に積み上げます。各月は「学習内容 × 成果物 × 想定スキルレベル変化」をセットで設計。Track A/B/Cのいずれを選んでも、共通の基盤を踏むため後から軸足を変更できます。</p>
+    </div>
+
+    <div class="timeline reveal">
+
+      <!-- Q1 -->
+      <div class="quarter" data-q="Q1">
+        <div class="qmeta">Month 1–3 ／ Foundation Quarter</div>
+        <h3>基盤構築：AI戦略思考とデータの素養</h3>
+        <p>「AIを使う」ではなく「AIで設計する」視点を最初に獲得。<strong style="color:#76e8b4;">到達目標：L1 → L2.5</strong></p>
+        <div class="month-grid">
+          <div class="month">
+            <div class="mtag">Month 01</div>
+            <h4>AIリテラシー & ROI設計</h4>
+            <ul>
+              <li>LLM・RAG・Agentの基礎理解</li>
+              <li>プロンプトエンジニアリング体系化</li>
+              <li>業務AIのROI試算フレームワーク</li>
+              <li>Python / SQL の最低ライン整備</li>
+            </ul>
+            <div class="deliv">📦 成果物：自部門のAIユースケース10件＋ROI試算表</div>
+          </div>
+          <div class="month">
+            <div class="mtag">Month 02</div>
+            <h4>データ素養とSQL中級</h4>
+            <ul>
+              <li>SQL中級（JOIN・ウィンドウ関数・CTE）</li>
+              <li>データモデリング基礎</li>
+              <li>ETL/ELT概念とDWH入門</li>
+              <li>データ品質・権限管理の基本</li>
+            </ul>
+            <div class="deliv">📦 成果物：自社データを対象にしたSQLレポート3本</div>
+          </div>
+          <div class="month">
+            <div class="mtag">Month 03</div>
+            <h4>初の自作LLMアプリ</h4>
+            <ul>
+              <li>OpenAI / Anthropic API の本格活用</li>
+              <li>シンプルなチャットボットの実装</li>
+              <li>業務自動化のミニPoC（社内文書要約等）</li>
+              <li>GitHubでの公開・ポートフォリオ化</li>
+            </ul>
+            <div class="deliv">📦 成果物：稼働するLLMアプリ1本（公開URL付き）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quarter" data-q="Q2">
+        <div class="qmeta">Month 4–6 ／ Implementation Quarter</div>
+        <h3>実装力：本番品質のLLMアプリを作る</h3>
+        <p>RAG・Agent・社内データ連携を本番要件で設計。<strong style="color:#76e8b4;">到達目標：L2.5 → L3.5</strong></p>
+        <div class="month-grid">
+          <div class="month">
+            <div class="mtag">Month 04</div>
+            <h4>RAG & Vector DB</h4>
+            <ul>
+              <li>pgvector / Pinecone / Weaviate</li>
+              <li>チャンキング戦略・埋め込み選定</li>
+              <li>ハイブリッド検索（BM25＋ベクトル）</li>
+              <li>RAG評価メトリクス（Faithfulness等）</li>
+            </ul>
+            <div class="deliv">📦 成果物：社内文書RAGシステム（評価レポート付）</div>
+          </div>
+          <div class="month">
+            <div class="mtag">Month 05</div>
+            <h4>Agents & Tool Use</h4>
+            <ul>
+              <li>Function Calling / Tool Use 設計</li>
+              <li>マルチエージェント構成</li>
+              <li>外部API連携（Slack・GitHub・Salesforce等）</li>
+              <li>長期記憶・状態管理</li>
+            </ul>
+            <div class="deliv">📦 成果物：業務を3工程以上自動化するAgent</div>
+          </div>
+          <div class="month">
+            <div class="mtag">Month 06</div>
+            <h4>Production-Ready App</h4>
+            <ul>
+              <li>FastAPI / 認証 / ログ / トレース</li>
+              <li>社内データソースとのセキュアな連携</li>
+              <li>レスポンスストリーミング・WebSocket</li>
+              <li>エンタープライズ要件（監査ログ等）</li>
+            </ul>
+            <div class="deliv">📦 成果物：本番品質のLLMアプリ（テスト・CI付）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="quarter" data-q="Q3">
+        <div class="qmeta">Month 7–9 ／ Production Quarter</div>
+        <h3>運用力：本番運用とガバナンスを握る</h3>
+        <p>クラウド・MLOps・セキュリティの三点で「運用係数」を最大化。<strong style="color:#76e8b4;">到達目標：L3.5 → L4.5</strong></p>
+        <div class="month-grid">
+          <div class="month">
+            <div class="mtag">Month 07</div>
+            <h4>Cloud & Containers</h4>
+            <ul>
+              <li>AWS / GCP / Azure（主軸を1つ選定）</li>
+              <li>Docker / Kubernetes 実務</li>
+              <li>IaC（Terraform / CDK）</li>
+              <li>CI/CD パイプライン構築</li>
+            </ul>
+            <div class="deliv">📦 成果物：IaCで管理されるLLMアプリのインフラ一式</div>
+          </div>
+          <div class="month">
+            <div class="mtag">Month 08</div>
+            <h4>LLMOps & Cost</h4>
+            <ul>
+              <li>評価ハーネス・継続的評価</li>
+              <li>監視・トレーシング（LangSmith等）</li>
+              <li>GPUコスト管理・キャッシュ戦略</li>
+              <li>モデル切替・A/Bテスト</li>
+            </ul>
+            <div class="deliv">📦 成果物：評価＋監視ダッシュボードとコスト改善レポート</div>
+          </div>
+          <div class="month">
+            <div class="mtag">Month 09</div>
+            <h4>Security & Governance</h4>
+            <ul>
+              <li>プロンプトインジェクション対策</li>
+              <li>PII / 個人情報保護・データ漏えい防止</li>
+              <li>AI監査・ログ保全・規制対応</li>
+              <li>AI利用ルール・社内ガイドライン設計</li>
+            </ul>
+            <div class="deliv">📦 成果物：AIガバナンス・ポリシードラフト＋監査チェックリスト</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="quarter" data-q="Q4">
+        <div class="qmeta">Month 10–12 ／ Specialization & Monetization</div>
+        <h3>専門化と収益化：Track A/B/Cで勝負する</h3>
+        <p>業界特化、プロダクト化、リーダーシップへの分岐。<strong style="color:#76e8b4;">到達目標：L4.5 → L5（事業責任）</strong></p>
+        <div class="month-grid">
+          <div class="month">
+            <div class="mtag">Month 10</div>
+            <h4>業界特化（Industry Vertical）</h4>
+            <ul>
+              <li>1業界を選択（金融／製造／医療／法務／営業／CS）</li>
+              <li>業界ドメイン知識の集中学習</li>
+              <li>業界特化PoC設計</li>
+              <li>規制・コンプライアンス確認</li>
+            </ul>
+            <div class="deliv">📦 成果物：業界特化AIソリューションのPoC＋導入計画</div>
+          </div>
+          <div class="month">
+            <div class="mtag">Month 11</div>
+            <h4>Product & Business</h4>
+            <ul>
+              <li>AIプロダクトマネジメントの体系化</li>
+              <li>ROI / TCO / NPV の経営説明</li>
+              <li>導入戦略・現場定着設計</li>
+              <li>競合分析・差別化ポジショニング</li>
+            </ul>
+            <div class="deliv">📦 成果物：経営層向けAI事業企画書（投資判断付）</div>
+          </div>
+          <div class="month">
+            <div class="mtag">Month 12</div>
+            <h4>Leadership / 収益化フェーズ</h4>
+            <ul>
+              <li>チーム編成・採用要件定義</li>
+              <li>AI戦略ロードマップ策定</li>
+              <li>実成果の証明（数値化・事例化）</li>
+              <li>転職／昇給／独立交渉の準備</li>
+            </ul>
+            <div class="deliv">📦 成果物：自身の市場価値レポート＋次の3年計画</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =================== SKILLS RANKING =================== -->
+<section id="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">04 — 6 High-Income Skills</span>
+      <h2>収入に直結する<span class="gradient-text">6つのスキル</span>を全方位で。</h2>
+      <p>レポートのスキルランキングを完全カバー。各スキルは12ヶ月の中で必ず1回は「成果物」として残し、市場価値の証拠（Evidence）として積み上げます。</p>
+    </div>
+
+    <div class="skill-rank reveal">
+      <div class="skill-row">
+        <div class="skill-head">
+          <div><span class="skill-rank-num">RANK 1</span> <h3 style="display:inline-block;margin-left:10px;">LLMアプリケーション実装力</h3></div>
+          <div class="income">+200万〜800万円</div>
+        </div>
+        <p>RAG・エージェント・API連携・ベクトルDB・認証・ログ・社内データ連携。すべての土台。</p>
+        <div class="skill-tags"><span>RAG</span><span>Agent</span><span>Vector DB</span><span>API連携</span><span>認証</span><span>社内データ</span></div>
+        <div class="bar"><span style="width:75%"></span></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-head">
+          <div><span class="skill-rank-num">RANK 2</span> <h3 style="display:inline-block;margin-left:10px;">データエンジニアリング</h3></div>
+          <div class="income">+250万〜900万円</div>
+        </div>
+        <p>SQL・ETL/ELT・DWH・データ品質・権限管理・メタデータ。AI実装の前提条件。</p>
+        <div class="skill-tags"><span>SQL</span><span>ETL/ELT</span><span>DWH</span><span>データ品質</span><span>権限管理</span><span>メタデータ</span></div>
+        <div class="bar"><span style="width:80%"></span></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-head">
+          <div><span class="skill-rank-num">RANK 3</span> <h3 style="display:inline-block;margin-left:10px;">MLOps / LLMOps / クラウド</h3></div>
+          <div class="income">+300万〜1,200万円</div>
+        </div>
+        <p>AWS/GCP/Azure・Kubernetes・Docker・GPUコスト管理・AI監視・CI/CD。「運用係数」を最大化する領域。</p>
+        <div class="skill-tags"><span>AWS</span><span>GCP</span><span>Azure</span><span>Kubernetes</span><span>Docker</span><span>GPUコスト</span><span>監視</span><span>CI/CD</span></div>
+        <div class="bar"><span style="width:90%"></span></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-head">
+          <div><span class="skill-rank-num">RANK 4</span> <h3 style="display:inline-block;margin-left:10px;">AIセキュリティ / ガバナンス</h3></div>
+          <div class="income">+200万〜1,000万円</div>
+        </div>
+        <p>情報漏えい対策・AI監査・個人情報保護・プロンプトインジェクション対策・AI利用ルール設計。希少性で勝つ領域。</p>
+        <div class="skill-tags"><span>情報漏えい対策</span><span>AI監査</span><span>個人情報保護</span><span>Prompt Injection</span><span>AIルール設計</span></div>
+        <div class="bar"><span style="width:78%"></span></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-head">
+          <div><span class="skill-rank-num">RANK 5</span> <h3 style="display:inline-block;margin-left:10px;">業界知識 × AI</h3></div>
+          <div class="income">+200万〜1,500万円</div>
+        </div>
+        <p>金融・製造・医療・法務・営業・CS。業界知識×AIは2030年に向けて最も伸びるレバレッジ。</p>
+        <div class="skill-tags"><span>金融</span><span>製造</span><span>医療</span><span>法務</span><span>営業</span><span>CS</span></div>
+        <div class="bar"><span style="width:85%"></span></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-head">
+          <div><span class="skill-rank-num">RANK 6</span> <h3 style="display:inline-block;margin-left:10px;">AIプロダクトマネジメント</h3></div>
+          <div class="income">+500万〜2,000万円+</div>
+        </div>
+        <p>ROI設計・AI導入戦略・現場定着・ガバナンス・経営説明。最も上限が高い。</p>
+        <div class="skill-tags"><span>ROI設計</span><span>導入戦略</span><span>現場定着</span><span>経営説明</span><span>KPI設計</span></div>
+        <div class="bar"><span style="width:95%"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== INDUSTRY =================== -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">05 — Industry Specialization</span>
+      <h2>業界知識 × AI＝<span class="gradient-text">最大レバレッジ</span></h2>
+      <p>Q4で1業界を選択し集中投下します。業界知識を持つ人がAI実装力を獲得すると、外部から代替されにくく単価が跳ね上がります。</p>
+    </div>
+
+    <div class="industry-grid reveal">
+      <div class="industry"><div class="iname">金融 Finance</div><p>不正検知 / 与信 / 投資分析 / マネーロンダリング対策 / 監査自動化</p></div>
+      <div class="industry"><div class="iname">製造 Manufacturing</div><p>外観検査 / 予知保全 / 品質予測 / 工程最適化 / マニュアル生成</p></div>
+      <div class="industry"><div class="iname">医療 Healthcare</div><p>医療文書要約 / 画像診断補助 / 問診Bot / 治験文書 / レセプト</p></div>
+      <div class="industry"><div class="iname">法務 Legal</div><p>契約書レビュー / リーガルリサーチ / 知財調査 / コンプライアンス</p></div>
+      <div class="industry"><div class="iname">営業 Sales</div><p>CRM自動化 / 提案資料生成 / 商談分析 / リード優先度評価</p></div>
+      <div class="industry"><div class="iname">CS / カスタマーサポート</div><p>FAQ自動化 / 通話要約 / VOC分析 / エスカレーション判定</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== ANTI-PATTERNS =================== -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">06 — Anti-Patterns</span>
+      <h2>収入に<span style="color:#ff8b8b;">直結しない</span>スキルに時間を使わない。</h2>
+      <p>2030年に向けてコモディティ化・差別化困難な領域。「やってはいけない」というより「ここに過度に時間を投下しない」という時間配分の指針です。</p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="anti"><h4>ChatGPTを普通に使えるだけ</h4><p>標準スキル化するため、係数1.05〜1.15の天井に張り付きます。</p></div>
+      <div class="anti"><h4>プロンプトだけの技術</h4><p>実装・運用が伴わない「プロンプト芸」は単独では市場価値が立ちません。</p></div>
+      <div class="anti"><h4>AI資格コレクション</h4><p>資格は成果証明にならず、ポートフォリオの代替にはなりません。</p></div>
+      <div class="anti"><h4>PoC止まり</h4><p>本番導入・継続運用された実績が市場価値を作ります。</p></div>
+      <div class="anti"><h4>ノーコードAIだけ</h4><p>差別化が困難。実装の下に降りる、もしくは事業設計まで上がる必要があります。</p></div>
+      <div class="anti"><h4>ツール紹介系の知識</h4><p>「最新のAIツール100選」を追いかけるだけでは資産化しません。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== GOALS =================== -->
+<section id="goals">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">07 — Target Positions</span>
+      <h2>到達できる<span class="gradient-text">最終ポジション</span>と年収。</h2>
+      <p>12ヶ月完走後、Track A/B/Cの選択と業界特化の組合せで以下のポジションが射程に入ります。</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="position-card">
+        <div class="role">Track A</div>
+        <div class="title-jp">LLMアプリ実装エンジニア</div>
+        <div class="salary">1,000万〜2,200万円</div>
+        <div class="syear">2030年・実務シニア</div>
+      </div>
+      <div class="position-card">
+        <div class="role">Track A</div>
+        <div class="title-jp">Data / ML Engineer</div>
+        <div class="salary">1,000万〜2,300万円</div>
+        <div class="syear">2030年</div>
+      </div>
+      <div class="position-card">
+        <div class="role">Track A</div>
+        <div class="title-jp">MLOps / LLMOps</div>
+        <div class="salary">1,500万〜3,500万円</div>
+        <div class="syear">2030年・希少性高</div>
+      </div>
+      <div class="position-card">
+        <div class="role">Track B</div>
+        <div class="title-jp">AI Product Manager</div>
+        <div class="salary">1,200万〜3,000万円</div>
+        <div class="syear">事業×実装の両刀</div>
+      </div>
+      <div class="position-card">
+        <div class="role">Track B</div>
+        <div class="title-jp">AI Consultant</div>
+        <div class="salary">1,200万〜3,500万円</div>
+        <div class="syear">業界特化×AI</div>
+      </div>
+      <div class="position-card">
+        <div class="role">Track B</div>
+        <div class="title-jp">AI Solution Architect</div>
+        <div class="salary">1,500万〜3,500万円</div>
+        <div class="syear">大型案件設計</div>
+      </div>
+      <div class="position-card">
+        <div class="role">Track A/B</div>
+        <div class="title-jp">AIセキュリティ / ガバナンス</div>
+        <div class="salary">1,300万〜3,000万円</div>
+        <div class="syear">2030年・規制対応で需要急増</div>
+      </div>
+      <div class="position-card">
+        <div class="role">Track C</div>
+        <div class="title-jp">AI事業責任者</div>
+        <div class="salary">1,800万〜4,000万円</div>
+        <div class="syear">事業に責任を持つ</div>
+      </div>
+      <div class="position-card">
+        <div class="role">Track C</div>
+        <div class="title-jp">Head of AI</div>
+        <div class="salary">2,500万〜5,000万円+</div>
+        <div class="syear">経営直下・最上位</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== ACTION CHECKLIST =================== -->
+<section id="action">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">08 — Action Checklist</span>
+      <h2>今日から動く、<span class="gradient-text">12のチェックポイント</span>。</h2>
+      <p>このチェックリストはブラウザのローカルストレージに保存されます。次回も進捗を確認できます。</p>
+    </div>
+
+    <div class="checklist reveal" id="checklist">
+      <label class="check-item"><input type="checkbox" data-key="c1" /><span class="ctext">Q1：自分の業務AIユースケース<strong>10件のROI試算表</strong>を作る</span></label>
+      <label class="check-item"><input type="checkbox" data-key="c2" /><span class="ctext">Q1：SQL中級レベルの問題集を <strong>50問</strong> 解く（ウィンドウ関数まで）</span></label>
+      <label class="check-item"><input type="checkbox" data-key="c3" /><span class="ctext">Q1：自作LLMアプリを <strong>GitHubに公開</strong> する（README＋デモURL）</span></label>
+      <label class="check-item"><input type="checkbox" data-key="c4" /><span class="ctext">Q2：社内文書RAGを構築し <strong>評価レポート</strong> を残す（Faithfulness / Recall）</span></label>
+      <label class="check-item"><input type="checkbox" data-key="c5" /><span class="ctext">Q2：3工程以上を自動化する <strong>Agentアプリ</strong> を本番投入する</span></label>
+      <label class="check-item"><input type="checkbox" data-key="c6" /><span class="ctext">Q2：FastAPI＋認証＋ログ完備の <strong>本番品質LLMアプリ</strong> を1本リリース</span></label>
+      <label class="check-item"><input type="checkbox" data-key="c7" /><span class="ctext">Q3：クラウド主軸を1つ決め、<strong>IaC＋CI/CD</strong> で管理する</span></label>
+      <label class="check-item"><input type="checkbox" data-key="c8" /><span class="ctext">Q3：<strong>監視＋評価ダッシュボード</strong> を構築し、コスト改善レポートを書く</span></label>
+      <label class="check-item"><input type="checkbox" data-key="c9" /><span class="ctext">Q3：<strong>AIガバナンス・ポリシードラフト</strong> と監査チェックリストを完成させる</span></label>
+      <label class="check-item"><input type="checkbox" data-key="c10" /><span class="ctext">Q4：1業界を決め、<strong>業界特化PoC</strong> を導入計画つきで提案する</span></label>
+      <label class="check-item"><input type="checkbox" data-key="c11" /><span class="ctext">Q4：経営層向け <strong>AI事業企画書（投資判断付）</strong> を1本書く</span></label>
+      <label class="check-item"><input type="checkbox" data-key="c12" /><span class="ctext">Q4：自身の <strong>市場価値レポート＋次の3年計画</strong> を作り、転職／昇給／独立の準備を完了</span></label>
+    </div>
+
+    <div class="reveal" style="margin-top: 60px; padding: 40px; border-radius: 24px; background: linear-gradient(135deg, rgba(108,179,255,0.08) 0%, rgba(255,111,177,0.08) 100%); border: 1px solid rgba(176,123,255,0.25); text-align:center;">
+      <h2 style="margin-bottom:16px;">最終結論</h2>
+      <p class="lead" style="margin: 0 auto;">
+        これから高収入になるのは、<br />
+        <span style="font-size:1.4rem; font-weight:700;" class="gradient-text">「AIを知っている人」ではなく、「AIで業務・利益・競争優位を作れる人」</span><br />
+        です。本プログラムはその１点に向けて12ヶ月を設計しています。
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    AI Talent Development Program 2026–2030 ／ 12-Month Roadmap
+    <div class="src">Source: AI人材の市場価値レポート（2026〜2030年）／ 全方位カバー版</div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Checklist persistence
+  const KEY = 'ai_talent_program_checklist_v1';
+  const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => {
+    const k = cb.dataset.key;
+    if (state[k]) cb.checked = true;
+    cb.addEventListener('change', () => {
+      state[k] = cb.checked;
+      localStorage.setItem(KEY, JSON.stringify(state));
+    });
+  });
+</script>
+
+</body>
+</html>
